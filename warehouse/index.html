@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Warehouse Operations & Intelligent Order Fulfillment System</title>
+  <meta name="description" content="Next-generation intelligent warehouse management system (WMS) providing decision-driven operations: Observe, Analyze, Decide, Act.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Core Stylesheets -->
+  <link rel="stylesheet" href="css/design-tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/decision-center.css">
+  <link rel="stylesheet" href="css/warehouse-map.css">
+  <link rel="stylesheet" href="css/packing-qa.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Control Bar -->
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <a href="#" class="brand-logo" id="brand-link">
+          <div class="brand-icon">SW</div>
+          <div>
+            <div class="brand-title">Smart Warehouse Operations</div>
+            <div style="font-size: 0.65rem; color: var(--accent-cyan); font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;">
+              Intelligent Order Fulfillment System
+            </div>
+          </div>
+        </a>
+        <span class="brand-badge">AI Core v2.4</span>
+
+        <!-- Warehouse Health Score Indicator -->
+        <div class="health-score-pill" id="top-health-pill" title="Click to view full health breakdown">
+          <span class="pulse-dot"></span>
+          <div style="display: flex; flex-direction: column;">
+            <div style="font-size: 0.65rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700;">Warehouse Health</div>
+            <div style="font-family: var(--font-mono); font-size: 0.88rem; font-weight: 700; color: #ffffff;">
+              <span id="top-health-score">88</span>/100 • <span id="top-health-rating" style="color: var(--accent-cyan); font-size: 0.75rem;">Good</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Real-Time Event Stream Ticker -->
+      <div class="ticker-container">
+        <span class="ticker-label">Pulse Feed</span>
+        <span class="ticker-text" id="ticker-live-message">
+          System operational. Decision intelligence active.
+        </span>
+      </div>
+
+      <!-- Top Right Controls -->
+      <div class="top-bar-right">
+        <!-- Multi-Theme Selector -->
+        <div class="theme-selector-wrapper" style="display: flex; align-items: center; gap: 6px;">
+          <svg viewBox="0 0 24 24" width="16" height="16" stroke="var(--accent-cyan)" fill="none" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+          </svg>
+          <select class="form-select" id="theme-selector" style="padding: 5px 10px; font-size: 0.8rem; border-radius: var(--radius-sm); background: var(--bg-tertiary); color: var(--text-primary); border-color: var(--border-medium); cursor: pointer; width: auto;">
+            <option value="dark">🌌 Cyber Dark</option>
+            <option value="tactical">⚡ Tactical Amber</option>
+            <option value="emerald">🟢 Matrix Emerald</option>
+            <option value="midnight">🌊 Oceanic Midnight</option>
+            <option value="light">☀️ Enterprise Light</option>
+          </select>
+        </div>
+
+        <button class="btn btn-sm btn-outline" id="btn-toggle-sound" title="Toggle audio cues">
+          🔊 Sound On
+        </button>
+      </div>
+    </header>
+
+    <!-- App Body Layout (Sidebar + Main Viewport) -->
+    <div class="layout-body">
+      <!-- Sidebar Navigation -->
+      <nav class="sidebar">
+        <div class="sidebar-section-title">Mission Control</div>
+        <a class="nav-item active" data-view="decision-center" id="nav-decision-center">
+          <div class="nav-item-content">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+            <span>Decision Center</span>
+          </div>
+          <span class="nav-badge badge-critical" id="badge-nav-decisions">Active</span>
+        </a>
+
+        <a class="nav-item" data-view="orders" id="nav-orders">
+          <div class="nav-item-content">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            <span>Order Prioritization</span>
+          </div>
+          <span class="nav-badge" id="badge-nav-orders">6</span>
+        </a>
+
+        <div class="sidebar-section-title">Warehouse Twin & Stock</div>
+        <a class="nav-item" data-view="inventory" id="nav-inventory">
+          <div class="nav-item-content">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+            </svg>
+            <span>Stock Monitoring</span>
+          </div>
+        </a>
+
+        <a class="nav-item" data-view="warehouse-map" id="nav-warehouse-map">
+          <div class="nav-item-content">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="3" y1="9" x2="21" y2="9"></line>
+              <line x1="9" y1="21" x2="9" y2="9"></line>
+            </svg>
+            <span>2D Digital Twin Map</span>
+          </div>
+        </a>
+
+        <div class="sidebar-section-title">Fulfillment Stations</div>
+        <a class="nav-item" data-view="picking" id="nav-picking">
+          <div class="nav-item-content">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+            </svg>
+            <span>Smart Picking</span>
+          </div>
+        </a>
+
+        <a class="nav-item" data-view="packing" id="nav-packing">
+          <div class="nav-item-content">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <polyline points="21 8 21 21 3 21 3 8"></polyline>
+              <rect x="1" y="3" width="22" height="5"></rect>
+            </svg>
+            <span>Packing & QA Station</span>
+          </div>
+        </a>
+
+        <div class="sidebar-section-title">Intelligence & Flow</div>
+        <a class="nav-item" data-view="exceptions" id="nav-exceptions">
+          <div class="nav-item-content">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+            </svg>
+            <span>Exception Resolution</span>
+          </div>
+          <span class="nav-badge badge-warning" id="badge-nav-exceptions">3</span>
+        </a>
+
+        <a class="nav-item" data-view="reorders" id="nav-reorders">
+          <div class="nav-item-content">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 14 14"></polyline>
+            </svg>
+            <span>Predictive Reorder</span>
+          </div>
+        </a>
+
+        <a class="nav-item" data-view="bottlenecks" id="nav-bottlenecks">
+          <div class="nav-item-content">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg>
+            <span>Flow Bottlenecks</span>
+          </div>
+        </a>
+
+        <a class="nav-item" data-view="analytics" id="nav-analytics">
+          <div class="nav-item-content">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+            <span>Health & Analytics</span>
+          </div>
+        </a>
+      </nav>
+
+      <!-- Main Viewport Container -->
+      <main class="main-viewport">
+        <!-- Interactive Scenario Simulation Bar -->
+        <div class="simulation-banner">
+          <div class="simulation-title">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polygon points="10 8 16 12 10 16 10 8"></polygon>
+            </svg>
+            <span>Live Scenario Injector:</span>
+          </div>
+          <div class="simulation-presets">
+            <button class="btn btn-sm btn-outline btn-scenario" data-scenario="SCENARIO_STOCKOUT_CONTENTION" title="Urgent 10 vs Normal 5 order contention with 7 available units">
+              ⚡ 1. Stockout Contention
+            </button>
+            <button class="btn btn-sm btn-outline btn-scenario" data-scenario="SCENARIO_DAMAGED_ITEM" title="Cracked unit detected in bin during pick">
+              💥 2. Damaged Stock in Bin
+            </button>
+            <button class="btn btn-sm btn-outline btn-scenario" data-scenario="SCENARIO_PACKING_JAM" title="Sudden surge overload on Packing Station 2">
+              🚧 3. Packing Station Jam
+            </button>
+            <button class="btn btn-sm btn-outline btn-scenario" data-scenario="SCENARIO_RAPID_DEPLETION" title="Ergonomic chairs stock drops below safety threshold">
+              📉 4. Critical Depletion
+            </button>
+            <button class="btn btn-sm btn-secondary btn-scenario" data-scenario="RESET_BASELINE" title="Reset all inventory and queues to default demo state">
+              🔄 Reset Demo State
+            </button>
+          </div>
+        </div>
+
+        <div class="view-container" id="main-viewport-container">
+          <!-- Dynamically injected view contents -->
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Global Toast Notification System -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Main ES6 JavaScript Module -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+/* 2D Digital Twin Warehouse Map Styles */
+
+.warehouse-view-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 20px;
+}
+
+@media (max-width: 1100px) {
+  .warehouse-view-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.warehouse-canvas-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.map-control-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.map-legend {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.legend-dot.normal { background: #3b82f6; }
+.legend-dot.low { background: #eab308; }
+.legend-dot.out { background: #f43f5e; }
+.legend-dot.damaged { background: #a855f7; }
+.legend-dot.path { background: #06b6d4; }
+
+/* Interactive Warehouse Grid Canvas Container */
+.warehouse-grid-wrapper {
+  position: relative;
+  background: #060911;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  min-height: 480px;
+  overflow: hidden;
+  cursor: grab;
+}
+
+.warehouse-grid-wrapper:active {
+  cursor: grabbing;
+}
+
+.warehouse-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Floor Overlay HTML Elements */
+.zone-label-overlay {
+  position: absolute;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+/* Bin Detail Side Inspector */
+.bin-inspector-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: fit-content;
+}
+
+.bin-inspector-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 12px;
+}
+
+.bin-code {
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--accent-cyan);
+}
+
+.bin-stock-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stock-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.85rem;
+}
+
+.stock-row-label {
+  color: var(--text-secondary);
+}
+
+.stock-row-value {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* Route Optimization Banner */
+.route-optimization-box {
+  background: rgba(6, 182, 212, 0.08);
+  border: 1px solid rgba(6, 182, 212, 0.25);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.route-stat {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.route-stat strong {
+  color: var(--accent-cyan);
+  font-family: var(--font-mono);
+}

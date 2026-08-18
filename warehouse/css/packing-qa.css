@@ -1,0 +1,149 @@
+/* Packing & QA Station Workbench Styles */
+
+.packing-workbench-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 24px;
+}
+
+@media (max-width: 1024px) {
+  .packing-workbench-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.workbench-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Scanner Simulator Box */
+.scanner-sim-box {
+  background: rgba(0, 0, 0, 0.4);
+  border: 2px dashed rgba(99, 102, 241, 0.4);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.scanner-sim-box.scanning::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #f43f5e;
+  box-shadow: 0 0 12px #f43f5e;
+  animation: scanLaser 1.5s infinite linear;
+}
+
+@keyframes scanLaser {
+  0% { top: 0; }
+  50% { top: 100%; }
+  100% { top: 0; }
+}
+
+.scan-input-group {
+  display: flex;
+  gap: 10px;
+  max-width: 420px;
+  margin: 12px auto 0 auto;
+}
+
+/* Verification Item List */
+.packing-item-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.packing-item-card {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: var(--transition-fast);
+}
+
+.packing-item-card.verified {
+  border-color: var(--success-green);
+  background: rgba(16, 185, 129, 0.08);
+}
+
+.packing-item-card.exception {
+  border-color: var(--critical-red);
+  background: rgba(244, 63, 94, 0.08);
+}
+
+.packing-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.packing-item-sku {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--accent-cyan);
+}
+
+.packing-item-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.packing-item-qty {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+/* Quality Control Checklist */
+.qa-checklist-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+}
+
+.qa-check-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 0.88rem;
+}
+
+.qa-check-checkbox {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent-cyan);
+  cursor: pointer;
+}
+
+/* Carton Recommendation Box */
+.carton-rec-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(99, 102, 241, 0.1);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+}
